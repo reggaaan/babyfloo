@@ -297,13 +297,18 @@
         if (cart.length === 0) return alert("Cart is empty.");
         
         const payload = {
-            CustomerName: document.getElementById('checkoutName').value,
-            DeliveryAddress: document.getElementById('checkoutAddress').value,
-            ContactNumber: document.getElementById('checkoutPhone').value,
-            PaymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
-            ReferenceNumber: document.getElementById('paymentRef').value,
-            Items: cart.map(i => ({ ProductId: i.id || i.Id, ProductName: i.name || i.Name, Quantity: i.quantity, Price: i.price }))
-        };
+    CustomerName: document.getElementById('checkoutName').value,
+    DeliveryAddress: document.getElementById('checkoutAddress').value,
+    TotalAmount: parseFloat(document.getElementById('grandTotal').innerText.replace(/[^0-9.]/g, '')),
+    PaymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
+    ReferenceNumber: document.getElementById('checkoutRefNo')?.value || "N/A (COD)",
+    Items: cart.map(i => ({
+        ProductId: i.id || i.Id,
+        ProductName: i.name || i.Name,
+        Quantity: i.quantity,
+        PriceAtPurchase: parseFloat(i.price) //  Perfect match with backend ThesisItemDto!
+    }))
+};
 
         const res = await fetch(`${API_URL}/orders`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) });
         if (res.ok) { 
