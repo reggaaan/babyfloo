@@ -106,7 +106,7 @@
       (o.items || []).forEach(it => {
         const name = it.productName || it.ProductName || it.name || it.Name || 'Item';
         const qty = Number(it.quantity || it.Quantity || it.Qty || 1);
-        const price = Number(it.price || it.Price || it.UnitPrice || 0);
+        const price = Number(it.priceAtPurchase || it.PriceAtPurchase || it.price || it.Price || 0);
         const total = qty * price;
         grand += total;
         const div = document.createElement('div');
